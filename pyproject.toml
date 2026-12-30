@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inha2026-robot-world-model"
+version = "1.0.0"
+description = "2026 INHA AI Challenge: action 조건 로봇팔 영상 생성"
+requires-python = ">=3.10"
+dependencies = [
+  "av",
+  "numpy",
+  "opencv-python-headless",
+  "pandas",
+  "pillow",
+  "pyarrow",
+  "torch",
+]
+
+[project.optional-dependencies]
+# robot_world_model은 Cosmos-Predict2.5 v1.5.1 환경에 설치한다(README의 실행 절 참고).
+dev = ["matplotlib", "pytest"]
+
+[tool.setuptools]
+packages = ["robot_world_model"]
+
+[tool.setuptools.package-dir]
+robot_world_model = "src/robot_world_model"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 120
